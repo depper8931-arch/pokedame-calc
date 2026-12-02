@@ -1,0 +1,45 @@
+# 週1回（月曜 朝6時 日本時間）、新しいポケモン・技・持ち物・使用率を自動で取り込む。
+# 変わったものがあればコミットし、続けて「サイト公開」が動いてサイトも更新される。
+name: データ自動更新
+
+on:
+  schedule:
+    - cron: '0 21 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # 計算ライブラリの新しい版（新ポケモン・新技・新持ち物はここに入ってくる）
+      - run: npm install @smogon/calc@latest
+      - run: npm run update
+      # 壊れていないか確認してからコミットする
+      - run: npm run check
+      - run: npm run build
+      - name: 変更があればコミット
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          if git diff --quiet -- src/data package.json package-lock.json; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898899+github-actions[bot]@users.noreply.github.com"
+          git add src/data package.json package-lock.json
+          git commit -F data-update-summary.md
+          git push
+          if [ -n "$DISCORD_WEBHOOK" ]; then
+            jq -n --rawfile c data-update-summary.md '{content: ("📊 ポケダメ計のデータを更新したよ\n" + $c)[0:1900]}' \
+              | curl -sS -H 'Content-Type: application/json' -d @- "$DISCORD_WEBHOOK"
+          fi

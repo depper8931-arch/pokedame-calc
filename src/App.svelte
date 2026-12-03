@@ -2,6 +2,7 @@
   import CalcPage from './components/CalcPage.svelte';
   import TeamsPage from './components/TeamsPage.svelte';
   import MorePage from './components/MorePage.svelte';
+  import AdSlot from './components/AdSlot.svelte';
   import { app, save } from './lib/state.svelte';
   import { FORMATS, type FormatId } from './lib/data';
   import { CONFIG } from './config';
@@ -45,6 +46,9 @@
   {:else}
     <MorePage />
   {/if}
+  {#key app.tab}
+    <AdSlot />
+  {/key}
 </main>
 
 <nav class="tabs">

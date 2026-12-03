@@ -54,6 +54,9 @@
     <li>ダメージ計算は Pokémon Showdown の計算式（@smogon/calc, MITライセンス）を使っています。</li>
     <li>使用率データ: {FORMATS.champions.label} {usageMonth('champions')}／{FORMATS.sv.label} {usageMonth('sv')}（Smogon統計）</li>
     <li>入力した内容やパーティは、この端末の中だけに保存されます。外には送りません。</li>
+    {#if CONFIG.adsenseClient}
+      <li>このサイトは Google AdSense の広告を表示しています。Google は広告の表示に Cookie を使うことがあります。パーソナライズ広告は Google の広告設定（<a href="https://adssettings.google.com/" target="_blank" rel="noopener">https://adssettings.google.com/</a>）でオフにできます。詳しくは Google のポリシー（<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener">https://policies.google.com/technologies/ads?hl=ja</a>）をご覧ください。</li>
+    {/if}
     <li>非公式のファンツールです。任天堂・クリーチャーズ・ゲームフリーク・株式会社ポケモンとは関係ありません。ポケモンの名前は各社の商標です。</li>
   </ul>
   {#if CONFIG.contactUrl}<a href={CONFIG.contactUrl} target="_blank" rel="noopener">不具合・要望を送る</a>{/if}
